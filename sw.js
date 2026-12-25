@@ -1,9 +1,9 @@
 // Guarda solo los archivos estáticos de la app. Los datos de salud nunca pasan por aquí.
-const CACHE = 'mi-camino-1798232492572';
+const CACHE = 'mi-camino-1798233649552';
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(['./', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', ...(["./assets/dancing-script-latin-600-normal-CPV09LMe.woff2","./assets/index-C1p5X7E8.js","./assets/index-C_ID_GUb.css","./assets/inter-latin-wght-normal-CPo4TwZS.woff2","./assets/portada-Cvh8AKN-.webp"])]);
+    await cache.addAll(['./', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', ...(["./assets/dancing-script-latin-600-normal-CPV09LMe.woff2","./assets/index-B_Es70Ki.js","./assets/index-CY4nPYVf.css","./assets/inter-latin-wght-normal-CPo4TwZS.woff2","./assets/portada-Cvh8AKN-.webp"])]);
     await self.skipWaiting();
   })());
 });
@@ -18,5 +18,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(fetch(request).then((res) => {
     if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(request, copy))); }
     return res;
-  }).catch(async () => (await caches.match(request, { ignoreSearch: true })) ?? (await caches.match('./')) ?? Response.error()));
+  }).catch(async () => (await caches.match(request, { ignoreSearch: true, ignoreVary: true }))
+    ?? (request.mode === 'navigate' ? await caches.match('./', { ignoreVary: true }) : undefined)
+    ?? Response.error()));
 });
