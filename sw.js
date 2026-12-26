@@ -1,9 +1,9 @@
 // Guarda solo los archivos estáticos de la app. Los datos de salud nunca pasan por aquí.
-const CACHE = 'mi-camino-1798245691373';
+const CACHE = 'mi-camino-1798246239678';
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(['./', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', ...(["./assets/dancing-script-latin-600-normal-CPV09LMe.woff2","./assets/index-BwvBSb1t.js","./assets/index-De-YFXRN.css","./assets/inter-latin-wght-normal-CPo4TwZS.woff2","./assets/intro-DBjTbLtr.webp","./assets/portada-Cvh8AKN-.webp"])]);
+    await cache.addAll(['./', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', ...(["./assets/dancing-script-latin-600-normal-CPV09LMe.woff2","./assets/index-BwBX8lHI.js","./assets/index-o_hjDbWu.css","./assets/inter-latin-wght-normal-CPo4TwZS.woff2","./assets/intro-DBjTbLtr.webp","./assets/portada-Cvh8AKN-.webp"])]);
     await self.skipWaiting();
   })());
 });
